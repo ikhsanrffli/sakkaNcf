@@ -1,0 +1,99 @@
+/* ===== RESET ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+/* ===== DESIGN TOKENS ===== */
+:root {
+  /* Green Palette */
+  --green-900: #0D2818;
+  --green-800: #133522;
+  --green-700: #1A4A2E;
+  --green-600: #1F5C38;
+  --green-500: #267044;
+  --green-400: #3A8E5C;
+  --green-300: #60AC7D;
+  --green-200: #A8D5B5;
+  --green-100: #D6EDE0;
+  --green-50:  #EEF7F2;
+
+  /* Gold Palette */
+  --gold-900: #5C3A00;
+  --gold-800: #7A5000;
+  --gold-700: #9A6700;
+  --gold-600: #BB8200;
+  --gold-500: #D4970A;
+  --gold-400: #E8B030;
+  --gold-300: #F5C84A;
+  --gold-200: #FAE099;
+  --gold-100: #FDF2CC;
+  --gold-50:  #FFFAED;
+
+  /* Neutrals */
+  --white:     #FFFFFF;
+  --off-white: #F8FAF9;
+  --gray-100:  #F0F4F2;
+  --gray-200:  #D8E2DC;
+  --gray-400:  #8FA99A;
+  --gray-600:  #4A6358;
+
+  /* Semantic */
+  --bg-app:       var(--green-900);
+  --bg-sidebar:   var(--green-800);
+  --bg-main:      var(--off-white);
+  --bg-card:      var(--white);
+
+  --accent:       var(--gold-400);
+  --accent-hover: var(--gold-300);
+  --accent-dark:  var(--gold-600);
+  --accent-text:  var(--gold-900);
+
+  --text-primary:   #0D2818;
+  --text-secondary: #3A5A47;
+  --text-muted:     #6B8C7B;
+  --text-on-dark:   #E8F4EC;
+  --text-on-green:  #C8E6D2;
+
+  --border:         rgba(13, 40, 24, 0.12);
+  --border-gold:    rgba(232, 176, 48, 0.35);
+
+  --sidebar-w: 240px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --shadow-sm: 0 1px 4px rgba(13,40,24,0.08);
+  --shadow-md: 0 4px 16px rgba(13,40,24,0.12);
+  --shadow-lg: 0 8px 32px rgba(13,40,24,0.18);
+}
+
+/* ===== BASE ===== */
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  min-height: 100vh;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--green-300); border-radius: 999px; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.animate-slide-up { animation: slideUp 0.5s cubic-bezier(.16,1,.3,1); }
+.animate-fade-in  { animation: fadeIn 0.25s ease; }
